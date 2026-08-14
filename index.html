@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Message ❤️</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0; padding: 0; height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                  url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+      transition: background 0.8s ease; overflow: hidden;
+    }
+    body.love-theme {
+      background: linear-gradient(rgba(255, 192, 203, 0.5), rgba(255, 182, 193, 0.5)), 
+                  url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.92); padding: 30px 20px;
+      border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center; width: 90%; max-width: 380px;
+      display: none; animation: fadeIn 0.5s ease-in-out;
+    }
+    .active { display: block; }
+    .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
+    .btn { background: #ff4b2b; color: white; border: none; padding: 12px 25px; border-radius: 25px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    .btn:hover { transform: scale(1.05); background: #ff416c; }
+    .btn-secondary { background: #6c757d; }
+    .heart { position: absolute; color: #ff4b2b; font-size: 24px; animation: floatUp 3s linear infinite; pointer-events: none; }
+    @keyframes floatUp { 0% { transform: translateY(100vh) scale(0.5); opacity: 1; } 100% { transform: translateY(-10vh) scale(-10vh); opacity: 0; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+
+  <div class="card active" id="step1">
+    <h1>හායි... 🍄💗</h1>
+    <p>මට ඔයාට කියන්න දෙයක් තියෙනවා...</p>
+    <button class="btn" onclick="nextStep(2)">ඒක කියන්න බලන්න 🥺</button>
+  </div>
+
+  <div class="card" id="step2">
+    <h2>පලවෙනියටම මාව වඩාගන්නකෝ 😭💔</h2>
+    <div class="btn-container">
+      <button class="btn" onclick="nextStep(3)">හා ❤️</button>
+      <button class="btn btn-secondary" onclick="nextStep(4)">බෑ 😜</button>
+    </div>
+  </div>
+
+  <div class="card" id="step3">
+    <h2>හේ කෝටී අන්තිමට මාව වඩාගත්තනෙ 🥺💗✨</h2>
+  </div>
+
+  <div class="card" id="step4">
+    <h2>හා ඉතින් 🥹...</h2>
+    <button class="btn" onclick="goToLoveTheme()">යන්කො ඉස්සරහට ➡️</button>
+  </div>
+
+  <div class="card" id="step5">
+    <h2>ඔයා මගෙද? 💗🥹</h2>
+    <div class="btn-container">
+      <button class="btn" onclick="nextStep(7)">ඔව් 🥰</button>
+      <button class="btn btn-secondary" onclick="nextStep(6)">නෑ 🙈</button>
+    </div>
+  </div>
+
+  <div class="card" id="step6">
+    <h2>එහෙනම් මෙතනින් එහා පෙන්නන්නෙ නෑ! 😤💔</h2>
+  </div>
+
+  <div class="card" id="step7">
+    <h2>🥹💗 හු හූ මෝඩි පිළිගත්තනේ දැන් මගේමයී කියලා! 💗✨</h2>
+  </div>
+
+  <script>
+    function nextStep(stepNumber) {
+      document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+      document.getElementById('step' + stepNumber).classList.add('active');
+      if(stepNumber === 7) startHearts();
+    }
+    function goToLoveTheme() {
+      document.body.classList.add('love-theme');
+      nextStep(5);
+    }
+    function startHearts() {
+      const container = document.getElementById('hearts-container');
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['💗', '💖', '❤️', '💕', '🥹'][Math.floor(Math.random() * 5)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 200);
+    }
+  </script>
+</body>
+</html>
